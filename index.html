@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>学習ポートフォリオ</title>
+<meta name="description" content="5つの目標に向けた学習を並行して積み上げる、個人用の学習ノート。">
+<meta name="theme-color" content="#00a862">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="学習">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f2ea);--mut:light-dark(#5b645e,#9fb5a7);--line:light-dark(#e2e8e4,#1c3327);--card:light-dark(#f3f7f4,#0d1e15);--acc:#00a862;--soft:light-dark(#eafaf2,#0f2a1d);--warn:light-dark(#b93d0b,#fb923c);--wbg:light-dark(#fff1ea,#2a140a);--band:light-dark(#00a862,#0a3a24);--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.2;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut);font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.band{background:var(--band);color:#fff;padding:calc(16px + var(--st)) 0 16px}
+.band .k{font-size:14px;opacity:.85;margin:0}
+.big{font-size:42px;font-weight:700;line-height:1.05;margin:4px 0 8px}
+.big small{font-size:18px;font-weight:500;margin-left:6px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.stats b{font-size:18px}
+main{padding:18px 0 calc(150px + var(--sb))}
+.sec{margin:0 0 28px}
+.sec>h2{font-size:20px;margin:0 0 4px}
+.sec>.mut{margin:0 0 12px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+button.row{cursor:pointer}
+.row .main{flex:1}
+.row .t{font-weight:600}
+.row .s{font-size:13px;color:var(--mut);margin-top:2px}
+.n{font-size:14px;margin-top:4px;white-space:pre-wrap}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+.card .t{font-weight:700;font-size:17px}
+.alert{background:var(--wbg);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.alert .t{font-weight:700;color:var(--warn)}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.ghost{background:none;border:0;color:var(--mut);min-height:44px;padding:8px 10px;cursor:pointer;font-size:14px}
+.chk{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--acc);background:none;cursor:pointer;font-size:18px;color:var(--acc)}
+.chk.on{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);margin-right:4px;white-space:nowrap}
+.tag.w{background:var(--warn);color:#fff}
+.tag.g{background:var(--acc);color:#fff}
+.w{color:var(--warn);font-weight:700}
+.bar{display:block;position:relative;height:8px;background:var(--line);border-radius:4px;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.bar b{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);border-radius:2px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cath{display:flex;align-items:center;justify-content:space-between;margin:22px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.cath h3{font-size:17px}
+input[type=text],input[type=number],input[type=date],input[type=search],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:90px;resize:vertical}
+label.f{display:block;margin:0 0 12px;font-size:14px;color:var(--mut)}
+label.f>input,label.f>select,label.f>textarea{margin-top:4px;color:var(--ink)}
+.cb{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.cb input{width:22px;height:22px}
+details{margin:6px 0 12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.empty{color:var(--mut);font-size:15px;padding:8px 0}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:none;width:100%;text-align:left}
+.goal .t{font-weight:700;font-size:17px}
+.goal .p{font-size:24px;font-weight:700;line-height:1;align-self:center}
+.goal .s{font-size:13px;color:var(--mut);grid-column:1/-1}
+.up{color:var(--acc);font-weight:700}.dn{color:var(--warn);font-weight:700}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
+.step span{min-width:2ch;text-align:center;font-weight:700}
+.log{border-left:3px solid var(--acc);padding:6px 0 6px 12px;margin:0 0 12px}
+.log.c{border-left-color:var(--line)}
+.log .d{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--acc);font-weight:700;min-height:44px;padding:0;cursor:pointer;font-size:15px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav button{background:none;border:0;min-height:54px;font-size:13px;color:var(--mut);cursor:pointer;border-top:3px solid transparent}
+.nav button[aria-current=page]{color:var(--ink);font-weight:700;border-top-color:var(--acc)}
+.fab{position:fixed;right:16px;bottom:calc(72px + var(--sb));z-index:9;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:700;min-height:52px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(24px + var(--sb))}
+.panel h2{font-size:20px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prev{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 14px;white-space:pre-wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + var(--sb));z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:15px;max-width:92vw}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:var(--acc);font-weight:700;min-height:40px;cursor:pointer}
+#md{min-height:300px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:18px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p class="k">積み上げてきた学習メモ</p>
+  <p class="big" id="h-big">—</p>
+  <div class="stats" id="h-stats"></div>
+</div></header>
+<main><div class="wrap" id="view"><p class="empty">読み込み中…</p></div></main>
+<button class="fab" data-act="rec" id="fab">＋ 記録</button>
+<nav class="nav" aria-label="画面"><div class="wrap" id="tabs">
+  <button data-act="nav" data-v="home">ホーム</button>
+  <button data-act="nav" data-v="goals">目標</button>
+  <button data-act="nav" data-v="tracks">分野</button>
+  <button data-act="nav" data-v="out">まとめ</button>
+  <button data-act="nav" data-v="more">その他</button>
+</div></nav>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden><span id="toast-m"></span><button id="toast-u" hidden>取り消す</button></div>
+<input type="file" id="file" accept="application/json,.json" hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dk(new Date());
+const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return dk(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const md=s=>{const d=parse(s);return (d.getMonth()+1)+'/'+d.getDate()};
+const ago=n=>n==null?'未着手':n===0?'今日':n+'日前';
+
+const DEF={
+  daily:{learn:{l:'習得期'},keep:{l:'維持期'},routine:{l:'定期'},rest:{l:'休止期'},wait:{l:'順番待ち'}},
+  research:{focus:{l:'重点',iv:3},cont:{l:'継続',iv:7},long:{l:'長期',iv:21},wait:{l:'待機'}},
+  output:{regular:{l:'定期制作'},long:{l:'長期作品',iv:7},wait:{l:'待機'}}
+};
+const SLOT={daily:'日課枠',research:'研究枠',output:'制作枠'};
+const PER={week:'週',month:'月',quarter:'四半期'};
+const KIND=['本','論文','講座・授業','動画・音声','教材・資料','その他'];
+const MST={plan:'予定',reading:'取り組み中',pause:'中断',done:'完了'};
+const DSET={goals:[1,2,3,4,5].map(n=>({id:'g'+n,name:'目標'+n,alert:14})),dailyAlert:{learn:3,keep:7,routine:7},skip:null,lastBackup:null,start:null};
+const KEYS=['cats','tracks','logs','ms','mat'];
+const S={cats:{},tracks:{},logs:{},ms:{},mat:{},set:null};
+const UI={view:'home',tid:null,gid:null,showArch:false,q:'',slotF:'all',bper:90,scope:'all',per:'all',from:'',to:'',inc:{memo:1,mat:1,ms:1,chk:0}};
+const st=()=>Object.assign({},DSET,S.set||{},{dailyAlert:Object.assign({},DSET.dailyAlert,(S.set||{}).dailyAlert||{})});
+const tierL=t=>(DEF[t.slot]&&DEF[t.slot][t.tier]?DEF[t.slot][t.tier].l:'');
+const catName=id=>S.cats[id]?S.cats[id].name:'未分類';
+const tName=id=>S.tracks[id]?S.tracks[id].name:'（削除済み）';
+const goalsOf=t=>t.goals||(S.cats[t.cat]&&S.cats[t.cat].goals)||[];
+const list=(k,f)=>Object.entries(S[k]).map(([id,v])=>Object.assign({id},v)).filter(f||(()=>1));
+const catsSorted=()=>Object.entries(S.cats).sort((a,b)=>(a[1].order||0)-(b[1].order||0));
+
+/* ---------- storage (this device) ---------- */
+const LS='lp-v1';
+function save(){try{const o={v:3};KEYS.forEach(k=>o[k]=S[k]);o.set=S.set;localStorage.setItem(LS,JSON.stringify(o));return true}catch(e){toast('保存できませんでした。容量を確認してください');return false}}
+function loadFrom(o){
+  KEYS.forEach(k=>S[k]=Object.assign({},o[k]||{}));S.set=o.set?Object.assign({},o.set):null;
+  Object.entries(o.sess||{}).forEach(([id,s])=>{if(!S.logs['l'+id])S.logs['l'+id]={date:s.date,track:s.track,mat:s.mat||null,text:'',related:s.related||[],complete:s.complete||null,ts:s.ts||0}});
+  Object.entries(o.notes||{}).forEach(([id,n])=>{if(!S.logs['l'+id])S.logs['l'+id]={date:n.date,track:n.track,mat:n.mat||null,text:n.text||'',related:[],ts:n.ts||0}});
+  Object.entries(S.tracks).forEach(([id,t])=>{if(t.material){if(!Object.values(S.mat).some(m=>m.track===id&&m.title===t.material))S.mat[uid('b')]={track:id,title:t.material,kind:'教材・資料',status:'reading',order:Date.now()};const c=Object.assign({},t);delete c.material;S.tracks[id]=c}});
+  const set=Object.assign({},S.set||{});if(set.goals)set.goals=set.goals.map(g=>Object.assign({alert:14},g));
+  if(!set.start){const ds=Object.values(S.logs).map(l=>l.date).filter(Boolean).sort();set.start=ds[0]||today()}
+  S.set=set;
+}
+function put(k,id,data){if(k==='set')S.set=data;else S[k][id]=data;save();schedule()}
+function del(k,id){delete S[k][id];save();schedule()}
+const patch=(k,id,o)=>put(k,id,Object.assign({},S[k][id],o));
+const patchSet=o=>put('set',null,Object.assign({},S.set||{},o));
+let raf=0;function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+let started=false;
+function init(){
+  try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){loadFrom(o);started=true;save()}}catch(e){}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  render();
+}
+
+/* ---------- calculations ---------- */
+function calc(){
+  const T=today(),tracks=list('tracks');
+  const logs=list('logs',l=>l.date).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.ts||0)-(a.ts||0));
+  const stats={};tracks.forEach(t=>{stats[t.id]={last:null,days:new Set(),memos:0,done:[],n:0}});
+  const ws=addD(T,-((parse(T).getDay()+6)%7)),wdays=new Set();let memos=0,works=0;
+  logs.forEach(l=>{
+    const x=stats[l.track];if(l.text)memos++;if(l.complete)works++;if(l.date>=ws&&l.date<=T)wdays.add(l.date);
+    if(x){x.n++;if(!x.last||l.date>x.last)x.last=l.date;x.days.add(l.date);if(l.text)x.memos++;if(l.complete)x.done.push(l.date)}
+    (l.related||[]).forEach(r=>{const y=stats[r];if(y){if(!y.last||l.date>y.last)y.last=l.date;y.days.add(l.date)}});
+  });
+  const reads=list('mat',m=>m.status==='done').length,ach=list('ms',m=>m.done).length;
+  const C={T,tracks,logs,stats,memos,works,reads,ach,wdays:wdays.size,startAge:diff(st().start||T,T)};
+  C.goals=st().goals.map(g=>goalInfo(C,g));
+  return C;
+}
+function goalInfo(C,g){
+  const ts=C.tracks.filter(t=>!t.arch&&goalsOf(t).includes(g.id)),ids=new Set(ts.map(t=>t.id));
+  let last=null;ts.forEach(t=>{const l=C.stats[t.id].last;if(l&&(!last||l>last))last=l});
+  const d30=addD(C.T,-29),p30=addD(C.T,-59);let c30=0,cp=0,memos=0,works=0;
+  C.logs.forEach(l=>{if(!ids.has(l.track))return;if(l.date>=d30)c30++;else if(l.date>=p30)cp++;if(l.text)memos++;if(l.complete)works++});
+  const ms=list('ms',m=>m.goal===g.id||ids.has(m.track));let done=ms.filter(m=>m.done).length,total=ms.length;
+  ts.forEach(t=>{if(t.counter&&t.counter.of){done+=Math.min(1,(t.counter.n||0)/t.counter.of);total+=1}});
+  const reads=list('mat',m=>ids.has(m.track)&&m.status==='done').length;
+  const alert=g.alert||14,since=last?diff(last,C.T):null,over=since!=null?since>alert:C.startAge>alert;
+  return {g,ts,ids,last,since,alert,over,c30,cp,memos,works,reads,ms,done,total,p:total?done/total:0};
+}
+const skipped=(C,id)=>{const k=st().skip;return !!(k&&k.date===C.T&&(k.ids||[]).includes(id))};
+function dailyInfo(C){
+  const da=st().dailyAlert;
+  return C.tracks.filter(t=>t.slot==='daily'&&!t.arch&&['learn','keep','routine'].includes(t.tier)).map(t=>{
+    const last=C.stats[t.id].last,since=last?diff(last,C.T):null,th=t.alert||da[t.tier]||7,base=since!=null?since:C.startAge;
+    return {t,last,since,th,over:base>=th,doneToday:last===C.T};
+  }).sort((a,b)=>(a.doneToday-b.doneToday)||(b.over-a.over)||((b.since??999)/b.th-(a.since??999)/a.th));
+}
+function period(T,per){const d=parse(T);if(per==='week')return [addD(T,-((d.getDay()+6)%7)),7];const m=per==='quarter'?Math.floor(d.getMonth()/3)*3:d.getMonth(),len=per==='quarter'?3:1,s=new Date(d.getFullYear(),m,1),e=new Date(d.getFullYear(),m+len,1);return [dk(s),Math.round((e-s)/864e5)]}
+function nextUp(C){
+  const gmap={};C.goals.forEach(x=>gmap[x.g.id]=x);
+  return C.tracks.filter(t=>!t.arch&&((t.slot==='research'&&t.tier!=='wait'&&DEF.research[t.tier])||(t.slot==='output'&&(t.tier==='regular'||t.tier==='long')))).map(t=>{
+    const last=C.stats[t.id].last,el=last?diff(last,C.T):null,iv=t.iv||(DEF[t.slot][t.tier]||{}).iv||7;
+    let score=el==null?1.5:el/iv,why=el==null?'まだ記録がありません':'前回から'+el+'日（目安'+iv+'日）';
+    if(t.tier==='regular'){const p=t.pace||{n:1,per:'month'},pr=period(C.T,p.per),done=C.stats[t.id].done.filter(x=>x>=pr[0]).length,lag=(diff(pr[0],C.T)+1)/pr[1]-done/p.n;score=lag*2;why=`今${PER[p.per]} ${done}/${p.n}本 完成`}
+    goalsOf(t).forEach(g=>{const x=gmap[g];if(x){const gp=(x.since!=null?x.since:C.startAge)/x.alert;if(gp>score){score=gp;why=`目標「${x.g.name}」の学習から${x.since!=null?x.since+'日':'まだ記録なし'}`}}});
+    return {t,score,why};
+  }).filter(r=>r.score>=0.5&&!skipped(C,r.t.id)).sort((a,b)=>b.score-a.score);
+}
+function balance(C,days){
+  const from=addD(C.T,-(days-1)),act={};let tot=0;
+  C.logs.forEach(l=>{if(l.date<from||l.date>C.T)return;const t=S.tracks[l.track];if(!t)return;act[t.cat]=(act[t.cat]||0)+1;tot++});
+  const cats=catsSorted(),wsum=cats.reduce((x,[,c])=>x+(c.weight>0?c.weight:0),0)||1;
+  const rows=cats.map(([id,c])=>{const w=c.weight>0?c.weight:0,tgt=w/wsum,a=tot?(act[id]||0)/tot:0;return {id,c,w,tgt,a,n:act[id]||0,gap:a-tgt}});
+  return {rows,tot,off:rows.reduce((x,r)=>x+Math.abs(r.gap),0)/2};
+}
+function curMat(tid){const m=list('mat',x=>x.track===tid&&x.status==='reading').sort((a,b)=>(a.order||0)-(b.order||0));return m.length?`<div class="n">取り組み中：${m.map(x=>esc(x.title)+(x.progress?'（'+esc(x.progress)+'）':'')).join('、')}</div>`:''}
+
+/* ---------- render ---------- */
+function render(){
+  const C=calc();
+  $('#h-big').innerHTML=esc(C.memos)+'<small>件</small>';
+  $('#h-stats').innerHTML=[['今週の学習日',C.wdays+'日'],['読了・修了',C.reads],['達成項目',C.ach],['完成作品',C.works]].map(([k,v])=>`<span>${k} <b>${esc(v)}</b></span>`).join('');
+  const nv={track:'tracks',goal:'goals'}[UI.view]||UI.view;
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===nv?'page':'false'));
+  $('#fab').hidden=!started;
+  const ae=document.activeElement;
+  if(UI.view==='tracks'&&ae&&ae.id==='q'){const l=$('#tlist');if(l){l.innerHTML=trackList(C);return}}
+  if(UI.view==='out'&&ae&&ae.closest&&ae.closest('#view')&&ae.id!=='md'){const m=$('#md');if(m){m.value=buildMd(C);$('#mdc').textContent=mdCount;return}}
+  if(!started){$('#view').innerHTML=welcome();return}
+  $('#view').innerHTML={home,goals:vGoals,goal:vGoal,tracks:vTracks,track:vTrack,out:vOut,more:vMore}[UI.view](C);
+  if(UI.view==='out'){$('#md').value=buildMd(C);$('#mdc').textContent=mdCount}
+}
+function welcome(){return `<section class="sec"><h2>はじめに</h2><p class="mut">データはこの端末の中だけに保存されます。どちらかを選んでください。</p>
+  <div class="card"><div class="t">ファイルから始める</div><p class="mut">初期データのファイルや、以前に書き出したバックアップ（JSON）を読み込みます。</p><button class="btn pri" data-act="pickfile">ファイルを選ぶ</button></div>
+  <div class="card"><div class="t">空の状態で始める</div><p class="mut">目標の名前と大分類・トラックを自分で登録して始めます。</p><button class="btn" data-act="blank">空で始める</button></div></section>`}
+function alerts(C){
+  const out=[];
+  C.goals.filter(x=>x.over).forEach(x=>out.push(`<div class="alert"><div class="t">「${esc(x.g.name)}」の学習に${x.since!=null?x.since+'日':'まだ一度も'}触れていません</div><div class="mut">関わる学習事項 ${x.ts.length}件のどれにも、${x.alert}日を超えて記録がありません。</div><div class="acts"><button class="btn" data-act="goal" data-id="${esc(x.g.id)}">関わる学習事項を見る</button></div></div>`));
+  const dl=dailyInfo(C).filter(r=>r.over&&!r.doneToday);
+  if(dl.length)out.push(`<div class="alert"><div class="t">日課が止まっています</div><div class="mut">${dl.map(r=>`${esc(r.t.name)}：${r.since!=null?r.since+'日していません':'まだ記録なし'}`).join('<br>')}</div></div>`);
+  return out.join('');
+}
+function goalRows(C){return C.goals.map(x=>{const d=x.c30-x.cp;return `<button class="goal" data-act="goal" data-id="${esc(x.g.id)}"><span class="t">${esc(x.g.name)}</span><span class="p">${Math.round(x.p*100)}%</span>
+  <span class="s"><span class="${x.over?'w':''}">最終 ${esc(ago(x.since))}</span>・30日 ${x.c30}回 <span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'}${Math.abs(d)}</span>・メモ ${x.memos}・読了 ${x.reads}・完成 ${x.works}・達成 ${Math.round(x.done*10)/10}/${x.total}</span>
+  <span class="bar" style="grid-column:1/-1"><i style="width:${Math.round(x.p*100)}%"></i></span></button>`}).join('')}
+
+function home(C){
+  const dl=dailyInfo(C),nu=nextUp(C).slice(0,3),recent=C.logs.filter(l=>l.text).slice(0,5);
+  const lb=st().lastBackup,needB=C.logs.length>0&&(!lb||diff(lb,C.T)>14);
+  return `${alerts(C)}
+  <section class="sec"><h2>5つの目標</h2><p class="mut">押すと、その目標に関わる学習事項の一覧を開きます。％は達成項目の達成率です。</p>${goalRows(C)}</section>
+  ${needB?`<section class="sec"><div class="card"><div class="t">バックアップ</div><div class="mut">${lb?'最後のバックアップから'+diff(lb,C.T)+'日経っています。':'まだバックアップしていません。'}</div><div class="acts"><button class="btn" data-act="export">今すぐ書き出す</button></div></div></section>`:''}
+  <section class="sec"><h2>今日の日課</h2><p class="mut">丸を押すと実施を記録します。学んだことを書くときは「メモ」から。</p>
+  ${dl.length?dl.map(r=>`<div class="row"><button class="chk${r.doneToday?' on':''}" data-act="quick" data-id="${esc(r.t.id)}" aria-label="${esc(r.t.name)}を実施"${r.doneToday?' disabled':''}>${r.doneToday?'✓':''}</button>
+    <div class="main"><div class="t">${esc(r.t.name)}</div><div class="s"><span class="${r.over&&!r.doneToday?'w':''}">最終 ${esc(ago(r.since))}</span>・${esc(tierL(r.t))}（${r.th}日で警告）</div>${r.t.next?`<div class="n">${esc(r.t.next)}</div>`:''}</div>
+    <button class="ghost" data-act="rec" data-id="${esc(r.t.id)}">メモ</button></div>`).join(''):'<p class="empty">日課に入っている学習はありません。</p>'}</section>
+  <section class="sec"><h2>次に触れたいもの</h2>
+  ${nu.length?nu.map(r=>`<div class="card"><div class="t">${esc(r.t.name)}</div><div class="mut">${esc(r.why)}</div>${curMat(r.t.id)}${r.t.next?`<div class="n">次の一手：${esc(r.t.next)}</div>`:''}
+    <div class="acts"><button class="btn pri" data-act="rec" data-id="${esc(r.t.id)}">記録する</button><button class="btn" data-act="open" data-id="${esc(r.t.id)}">ノート</button><button class="btn" data-act="skip" data-id="${esc(r.t.id)}">今日は外す</button></div></div>`).join(''):'<p class="empty">急いで触れるべきものはありません。</p>'}</section>
+  <section class="sec"><h2>最近のメモ</h2>${recent.length?recent.map(logHtml).join(''):'<p class="empty">まだメモはありません。</p>'}
+  <button class="btn" data-act="nav" data-v="out">まとめて出力する</button></section>`;
+}
+function logHtml(l,showT=true){return `<div class="log${l.text?'':' c'}"><div class="d">${esc(l.date)}${showT?'・'+esc(tName(l.track)):''}${l.mat&&S.mat[l.mat]?'・'+esc(S.mat[l.mat].title):''}${l.complete?'・<span class="tag g">完成：'+esc(l.complete)+'</span>':''}<button class="ghost" style="min-height:32px;padding:0 6px" data-act="rec" data-lid="${esc(l.id)}">修正</button></div><div class="n">${l.text?esc(l.text):'（実施のみ）'}</div></div>`}
+
+function vGoals(C){
+  const B=balance(C,UI.bper),max=Math.max(0.01,...B.rows.map(r=>Math.max(r.a,r.tgt)));
+  return `${alerts(C)}<section class="sec"><h2>5つの目標</h2><p class="mut">押すと、その目標に関わる学習事項の一覧を開きます。</p>${goalRows(C)}</section>
+  <section class="sec"><h2>大分類のバランス</h2><p class="mut">記録した回数の割合（緑）と、大分類の重みから決まる目標の割合（黒い線）。重み0は対象外です。</p>
+  <div class="chips">${[[30,'30日'],[90,'90日'],[365,'1年']].map(([v,l])=>`<button class="chip" data-act="bper" data-v="${v}" aria-pressed="${UI.bper===v}">${l}</button>`).join('')}</div>
+  <p class="mut">${B.tot?`記録 ${B.tot}回・目標とのずれ ${Math.round(B.off*100)}%`:'この期間の記録はまだありません。'}</p>
+  ${B.rows.map(r=>{const tg=r.w===0?'<span class="tag">対象外</span>':!B.tot?'':r.gap<-0.03?'<span class="tag w">不足</span>':r.gap>0.03?'<span class="tag">多め</span>':'<span class="tag g">ほぼ目標</span>';
+    return `<div class="row"><div class="main"><div class="t">${esc(r.c.name)} ${tg}</div><div class="s">実績 ${Math.round(r.a*100)}%（${r.n}回）/ 目標 ${Math.round(r.tgt*100)}%</div><div class="bar"><i style="width:${Math.round(r.a/max*100)}%"></i>${r.w>0?`<b style="left:${Math.round(r.tgt/max*100)}%"></b>`:''}</div></div>
+    <div class="step"><button data-act="cw" data-id="${esc(r.id)}" data-v="-1" aria-label="${esc(r.c.name)}の重みを下げる">−</button><span>${r.w}</span><button data-act="cw" data-id="${esc(r.id)}" data-v="1" aria-label="${esc(r.c.name)}の重みを上げる">＋</button></div></div>`}).join('')}</section>`;
+}
+function trackRow(C,t){const x=C.stats[t.id],sl=x.last?diff(x.last,C.T):null;
+  return `<button class="row" data-act="open" data-id="${esc(t.id)}"><div class="main"><div class="t">${esc(t.name)}${t.arch?' <span class="tag">保管</span>':''}</div>
+  <div class="s"><span class="tag">${SLOT[t.slot]||''}・${esc(tierL(t))}</span>${t.road?`<span class="tag">順番${esc(t.road)}</span>`:''}最終 ${esc(ago(sl))}・メモ ${x.memos}</div>${curMat(t.id)}</div><span class="mut">›</span></button>`}
+function vGoal(C){
+  const x=C.goals.find(y=>y.g.id===UI.gid);if(!x){UI.view='goals';return vGoals(C)}
+  const active=t=>!['wait','rest'].includes(t.tier);
+  const sec=(arr)=>catsSorted().map(([cid,c])=>{const ts=arr.filter(t=>t.cat===cid).sort((a,b)=>(C.stats[b.id].last||'').localeCompare(C.stats[a.id].last||'')||a.name.localeCompare(b.name,'ja'));return ts.length?`<div class="cath"><h3>${esc(c.name)}</h3></div>${ts.map(t=>trackRow(C,t)).join('')}`:''}).join('');
+  const act=x.ts.filter(active),idle=x.ts.filter(t=>!active(t));
+  const gm=x.ms.filter(m=>m.goal===x.g.id),gd=gm.filter(m=>m.done).length;
+  return `<button class="back" data-act="nav" data-v="goals">‹ 目標</button>
+  <section class="sec"><h2 style="font-size:26px;margin:6px 0 4px">${esc(x.g.name)}</h2>
+  <p class="mut"><span class="${x.over?'w':''}">最終学習 ${esc(ago(x.since))}（${x.alert}日で警告）</span>・メモ ${x.memos}・読了 ${x.reads}・完成 ${x.works}・達成 ${Math.round(x.p*100)}%</p>
+  <div class="bar"><i style="width:${Math.round(x.p*100)}%"></i></div>
+  <div class="acts"><button class="btn pri" data-act="outscope" data-v="g:${esc(x.g.id)}">この目標のまとめを出力</button><button class="btn" data-act="ms" data-k="goal" data-id="${esc(x.g.id)}">目標の達成項目（${gd}/${gm.length}）</button></div></section>
+  <section class="sec"><h2>取り組んでいる学習事項</h2><p class="mut">重点・継続・長期・日課などの段階にあるトラックです。押すとノートを開きます。</p>${act.length?sec(act):'<p class="empty">ありません。「分野」で段階を上げてください。</p>'}</section>
+  ${idle.length?`<details><summary>待機中・休止中の学習事項（${idle.length}）</summary>${sec(idle)}</details>`:''}`;
+}
+
+function trackList(C){
+  const q=UI.q.trim().toLowerCase(),cats=catsSorted();C.tracks.forEach(t=>{if(!cats.find(c=>c[0]===t.cat))cats.push([t.cat,{name:'未分類'}])});
+  let out='';
+  cats.forEach(([cid,c])=>{
+    const ts=C.tracks.filter(t=>t.cat===cid&&(UI.showArch||!t.arch)&&(UI.slotF==='all'||t.slot===UI.slotF)&&(!q||t.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+    if(!ts.length&&(q||UI.slotF!=='all'))return;
+    out+=`<div class="cath"><h3>${esc(c.name)}</h3><button class="ghost" data-act="cat" data-id="${esc(cid)}">編集</button></div>`+(ts.map(t=>trackRow(C,t)).join('')||'<p class="empty">トラックなし</p>');
+  });
+  return out||'<p class="empty">該当するトラックがありません。</p>';
+}
+function vTracks(C){
+  return `<section class="sec"><h2>分野</h2><p class="mut">押すと、そのトラックのノート（本・学習、メモ、達成項目）を開きます。</p>
+  <input type="search" id="q" placeholder="トラックを検索" value="${esc(UI.q)}" aria-label="トラックを検索">
+  <div class="chips" style="margin-top:10px">${[['all','すべて'],['daily','日課枠'],['research','研究枠'],['output','制作枠']].map(([v,l])=>`<button class="chip" data-act="slotf" data-v="${v}" aria-pressed="${UI.slotF===v}">${l}</button>`).join('')}<button class="chip" data-act="arch" aria-pressed="${UI.showArch}">保管も表示</button></div>
+  <div class="acts"><button class="btn pri" data-act="edit">トラックを追加</button><button class="btn" data-act="cat">大分類を追加</button></div>
+  <div id="tlist">${trackList(C)}</div></section>`;
+}
+function vTrack(C){
+  const t=S.tracks[UI.tid];if(!t){UI.view='tracks';return vTracks(C)}
+  const id=UI.tid,x=C.stats[id],ord=['reading','plan','pause','done'];
+  const mats=list('mat',m=>m.track===id).sort((a,b)=>(ord.indexOf(a.status)-ord.indexOf(b.status))||((b.order||0)-(a.order||0)));
+  const logs=C.logs.filter(l=>l.track===id),ms=list('ms',m=>m.track===id),d=ms.filter(m=>m.done).length,sl=x.last?diff(x.last,C.T):null;
+  const gn=goalsOf(t).map(g=>(st().goals.find(y=>y.id===g)||{}).name).filter(Boolean);
+  return `<button class="back" data-act="back">‹ 戻る</button>
+  <section class="sec"><h2 style="font-size:26px;margin:6px 0 4px">${esc(t.name)}</h2>
+  <p class="mut">${esc(catName(t.cat))}・${SLOT[t.slot]}・${esc(tierL(t))}・最終 ${esc(ago(sl))}・メモ ${x.memos}${gn.length?'・目標：'+esc(gn.join('、')):''}</p>
+  <div class="acts"><button class="btn pri" data-act="rec" data-id="${esc(id)}">記録する</button><button class="btn" data-act="outscope" data-v="t:${esc(id)}">まとめを出力</button><button class="btn" data-act="edit" data-id="${esc(id)}">設定</button></div>
+  ${t.next||t.question?`<div class="card" style="margin-top:12px">${t.next?`<div class="n"><b>次の一手</b>　${esc(t.next)}</div>`:''}${t.question?`<div class="n"><b>未解決の疑問</b>　${esc(t.question)}</div>`:''}</div>`:''}</section>
+  <section class="sec"><h2>本・学習</h2><p class="mut">完了にすると達成項目に入ります。</p>
+  ${mats.length?mats.map(m=>`<button class="row" data-act="mat" data-id="${esc(m.id)}"><div class="main"><div class="t">${esc(m.title)}</div><div class="s"><span class="tag${m.status==='reading'?' g':''}">${MST[m.status]||''}</span>${esc(m.kind||'')}${m.progress?'・'+esc(m.progress):''}${m.finished?'・'+esc(m.finished)+' 完了':''}・メモ ${logs.filter(l=>l.mat===m.id&&l.text).length}</div></div><span class="mut">›</span></button>`).join(''):'<p class="empty">まだありません。</p>'}
+  <div class="acts"><button class="btn" data-act="mat" data-tid="${esc(id)}">本・学習を追加</button></div></section>
+  <section class="sec"><h2>学習メモ</h2>
+  <label class="f">学んだこと・考えたこと<textarea id="n-new" placeholder="今日学んだ内容、考えた論点など"></textarea></label>
+  ${mats.some(m=>m.status!=='done')?`<label class="f">関連する本・学習<select id="n-mat"><option value="">なし</option>${mats.filter(m=>m.status!=='done').map((m,i)=>`<option value="${esc(m.id)}"${i===0&&m.status==='reading'?' selected':''}>${esc(m.title)}</option>`).join('')}</select></label>`:''}
+  <button class="btn pri" data-act="nadd" data-id="${esc(id)}">メモを残す（今日の記録）</button>
+  <div style="margin-top:16px">${logs.length?logs.map(l=>logHtml(l,false)).join(''):'<p class="empty">まだ記録はありません。</p>'}</div></section>
+  <section class="sec"><h2>達成項目</h2><p class="mut">${t.counter?`${t.counter.n||0}/${t.counter.of}`:ms.length?`達成 ${d}/${ms.length}（${Math.round(d/ms.length*100)}%）`:'まだありません。'}</p>
+  <button class="btn" data-act="ms" data-k="track" data-id="${esc(id)}">達成項目を開く</button></section>`;
+}
+
+/* ---------- まとめ（出力） ---------- */
+let mdCount='';
+function range(C){const T=C.T,y=T.slice(0,4),m=T.slice(0,8)+'01';
+  if(UI.per==='month')return [m,T];if(UI.per==='last'){const e=addD(m,-1);return [e.slice(0,8)+'01',e]}
+  if(UI.per==='3m')return [addD(T,-89),T];if(UI.per==='year')return [y+'-01-01',T];if(UI.per==='custom')return [UI.from||null,UI.to||null];return [null,null]}
+function scopeTracks(){const s=UI.scope;
+  if(s.startsWith('g:'))return Object.keys(S.tracks).filter(id=>goalsOf(S.tracks[id]).includes(s.slice(2)));
+  if(s.startsWith('c:'))return Object.keys(S.tracks).filter(id=>S.tracks[id].cat===s.slice(2));
+  if(s.startsWith('t:'))return [s.slice(2)];return Object.keys(S.tracks)}
+function scopeName(){const s=UI.scope;if(s.startsWith('g:'))return '目標「'+((st().goals.find(g=>g.id===s.slice(2))||{}).name||'')+'」';if(s.startsWith('c:'))return catName(s.slice(2));if(s.startsWith('t:'))return tName(s.slice(2));return '全体'}
+function buildMd(C){
+  const [f,t]=range(C),inR=d=>!!d&&(!f||d>=f)&&(!t||d<=t),ids=new Set(scopeTracks()),I=UI.inc;
+  const lines=[`# 学習のまとめ：${scopeName()}`,`期間：${f||'最初'} 〜 ${t||C.T}　（${C.T} 作成）`,''];let nm=0,nb=0,na=0;
+  catsSorted().forEach(([cid,c])=>{
+    const ts=Object.entries(S.tracks).filter(([id,tr])=>ids.has(id)&&tr.cat===cid).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ja'));
+    ts.forEach(([id,tr])=>{
+      const logs=C.logs.filter(l=>l.track===id&&inR(l.date)&&(l.text?I.memo:I.chk)).slice().reverse();
+      const mats=I.mat?list('mat',m=>m.track===id&&((m.status==='done'&&inR(m.finished))||logs.some(l=>l.mat===m.id))):[];
+      const ms=I.ms?list('ms',m=>m.track===id&&inR(m.done)).sort((a,b)=>a.done<b.done?-1:1):[];
+      const used=new Set();
+      if(!logs.length&&!mats.length&&!ms.length)return;
+      lines.push(`## ${c.name} › ${tr.name}`,'');
+      mats.forEach(m=>{used.add(m.id);nb+=m.status==='done'?1:0;
+        lines.push(`### ${m.title}（${m.kind||''}・${MST[m.status]||''}${m.progress?'・'+m.progress:''}${m.finished?'・'+m.finished+' 完了':''}）`);
+        const ls=logs.filter(l=>l.mat===m.id);ls.forEach(l=>{nm+=l.text?1:0;lines.push(`- ${l.date}　${l.text?l.text.replace(/\n/g,'\n  '):'（実施）'}`)});lines.push('')});
+      const rest=logs.filter(l=>!l.mat||!used.has(l.mat));
+      if(rest.length){if(mats.length)lines.push('### その他のメモ');rest.forEach(l=>{nm+=l.text?1:0;const mt=l.mat&&S.mat[l.mat]?'［'+S.mat[l.mat].title+'］':'';lines.push(`- ${l.date}　${mt}${l.text?l.text.replace(/\n/g,'\n  '):'（実施）'}${l.complete?'　完成：'+l.complete:''}`)});lines.push('')}
+      if(ms.length){lines.push('### 達成した項目');ms.forEach(m=>{na++;lines.push(`- ${m.done}　${m.text}`)});lines.push('')}
+    });
+  });
+  if(I.ms&&UI.scope.startsWith('g:')){const g=UI.scope.slice(2),gm=list('ms',m=>m.goal===g&&inR(m.done));if(gm.length){lines.push('## 目標の達成項目');gm.forEach(m=>{na++;lines.push(`- ${m.done}　${m.text}`)});lines.push('')}}
+  mdCount=`メモ ${nm}件・完了した本・学習 ${nb}件・達成項目 ${na}件`;
+  if(lines.length<=3)lines.push('この範囲と期間には、まだ記録がありません。');
+  return lines.join('\n');
+}
+function vOut(C){
+  const g=st().goals,cats=catsSorted(),ts=Object.entries(S.tracks).filter(([,t])=>!t.arch).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ja'));
+  const o=(v,l)=>`<option value="${esc(v)}"${UI.scope===v?' selected':''}>${esc(l)}</option>`;
+  return `<section class="sec"><h2>まとめて出力</h2><p class="mut">これまでのメモを、大分類・トラック・本ごとに整理した文章にします。コピーするか、ファイルに保存してください（Markdown形式）。</p>
+  <label class="f">範囲<select id="o-sc">${o('all','全体')}<optgroup label="目標">${g.map(x=>o('g:'+x.id,x.name)).join('')}</optgroup><optgroup label="大分類">${cats.map(([id,c])=>o('c:'+id,c.name)).join('')}</optgroup><optgroup label="トラック">${ts.map(([id,t])=>o('t:'+id,t.name)).join('')}</optgroup></select></label>
+  <div class="chips">${[['all','すべて'],['month','今月'],['last','先月'],['3m','直近3か月'],['year','今年'],['custom','期間を指定']].map(([v,l])=>`<button class="chip" data-act="oper" data-v="${v}" aria-pressed="${UI.per===v}">${l}</button>`).join('')}</div>
+  ${UI.per==='custom'?`<div class="grid2"><label class="f">開始<input type="date" id="o-f" value="${esc(UI.from)}"></label><label class="f">終了<input type="date" id="o-t" value="${esc(UI.to)}"></label></div>`:''}
+  <div class="chips">${[['memo','メモ'],['mat','本・学習'],['ms','達成項目'],['chk','実施のみの記録']].map(([k,l])=>`<button class="chip" data-act="oinc" data-v="${k}" aria-pressed="${!!UI.inc[k]}">${l}</button>`).join('')}</div>
+  <p class="mut" id="mdc"></p>
+  <textarea id="md" readonly aria-label="出力された文章"></textarea>
+  <div class="acts"><button class="btn pri" data-act="mdcopy">コピー</button><button class="btn" data-act="mdsave">ファイルに保存</button></div></section>`;
+}
+
+function vMore(C){
+  const s=st(),hist=C.logs.slice(0,30);
+  const road=C.tracks.filter(t=>!t.arch&&t.road).sort((a,b)=>a.road-b.road);
+  const stale=C.tracks.filter(t=>!t.arch&&(t.tier==='wait'||t.tier==='rest')&&(!C.stats[t.id].last||diff(C.stats[t.id].last,C.T)>180));
+  return `<section class="sec"><h2>ロードマップ</h2><p class="mut">次に段階を上げる順番です。順番はトラックの設定で付けます。</p>
+  ${road.length?road.map(t=>`<button class="row" data-act="open" data-id="${esc(t.id)}"><div class="main"><div class="t">${esc(t.road)}. ${esc(t.name)}</div><div class="s">${SLOT[t.slot]}・${esc(tierL(t))}</div></div><span class="mut">›</span></button>`).join(''):'<p class="empty">順番の付いたトラックはありません。</p>'}
+  <p class="mut" style="margin-top:12px">半年以上触れていない待機・休止のトラック ${stale.length}件：${stale.slice(0,20).map(t=>esc(t.name)).join('、')}${stale.length>20?' ほか':''}</p></section>
+  <section class="sec"><h2>記録の履歴</h2><p class="mut">新しい順に30件。「修正」から直したり消したりできます。</p>${hist.length?hist.map(l=>logHtml(l)).join(''):'<p class="empty">まだ記録がありません。</p>'}</section>
+  <section class="sec"><h2>警告の設定</h2><p class="mut">目標ごとに、関わる学習事項のどれにも触れていない日数がこれを超えると警告します。</p>
+  ${s.goals.map(g=>`<div class="grid2"><label class="f">名前<input type="text" data-goal="${esc(g.id)}" value="${esc(g.name)}"></label><label class="f">警告までの日数<input type="number" inputmode="numeric" min="1" data-galert="${esc(g.id)}" value="${esc(g.alert||14)}"></label></div>`).join('')}
+  <p class="mut">日課を続けて休んだとき、この日数で警告します（トラックごとの設定が優先）。</p>
+  <div class="grid2">${['learn','keep','routine'].map(k=>`<label class="f">${DEF.daily[k].l}<input type="number" inputmode="numeric" min="1" id="da-${k}" value="${esc(s.dailyAlert[k])}"></label>`).join('')}</div>
+  <button class="btn pri" data-act="saveset">保存する</button></section>
+  <section class="sec"><h2>バックアップ</h2><p class="mut">データはこの端末の中だけにあります。ときどき書き出して「ファイル」やiCloud Driveに保存してください。最終バックアップ：${s.lastBackup?esc(s.lastBackup):'なし'}</p>
+  <div class="acts"><button class="btn pri" data-act="export">全データを書き出す（JSON）</button><button class="btn" data-act="pickfile">バックアップを読み込む</button></div>
+  <p class="mut">読み込むと、同じIDのデータは上書きされます。以前の版（時間を記録していた版）のバックアップも読み込めます。</p></section>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){$('#panel').innerHTML=html;$('#sheet').hidden=false;$('#panel').scrollTop=0}
+function closeSheet(){$('#sheet').hidden=true;$('#panel').innerHTML=''}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+const catOpts=sel=>catsSorted().map(([id,c])=>`<option value="${esc(id)}"${id===sel?' selected':''}>${esc(c.name)}</option>`).join('');
+function trackOpts(sel,withNew,skip){
+  let o=withNew?'<option value="__new">＋ 新しいトラックを作る</option>':'';
+  catsSorted().forEach(([cid,c])=>{const ts=Object.entries(S.tracks).filter(([id,t])=>t.cat===cid&&id!==skip&&(!t.arch||id===sel)).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ja'));
+    if(ts.length)o+=`<optgroup label="${esc(c.name)}">${ts.map(([id,t])=>`<option value="${esc(id)}"${id===sel?' selected':''}>${esc(t.name)}</option>`).join('')}</optgroup>`});
+  return o;
+}
+let R=null;
+function openRec(tid,lid){
+  const l=lid?S.logs[lid]:null;tid=l?l.track:(tid||'');
+  if(!tid){const C=calc(),r=nextUp(C)[0];tid=r?r.t.id:'__new'}
+  R={lid,rel:l?(l.related||[]).slice():[]};
+  openSheet(`<h2><span>${lid?'記録を修正':'学んだことを記録'}</span><button class="ghost" data-act="close">閉じる</button></h2>
+  <label class="f">トラック<select id="r-t">${trackOpts(tid,!lid)}</select></label>
+  <div id="r-new" hidden><label class="f">新しいトラックの名前<input type="text" id="r-nn"></label>
+    <div class="grid2"><label class="f">大分類<select id="r-nc">${catOpts('')}</select></label><label class="f">枠<select id="r-ns">${Object.entries(SLOT).map(([k,v])=>`<option value="${k}"${k==='research'?' selected':''}>${v}</option>`).join('')}</select></label></div></div>
+  <div id="r-prev"></div>
+  <label class="f">日付<input type="date" id="r-d" value="${esc(l?l.date:today())}"></label>
+  <div id="r-matw"></div>
+  <label class="f">学んだこと・考えたこと<textarea id="r-memo" placeholder="内容を簡単に。あとで「まとめ」から出力できます">${esc(l?l.text:'')}</textarea></label>
+  ${lid?'':`<label class="f">次の一手<textarea id="r-nx" style="min-height:60px"></textarea></label><label class="f">未解決の疑問<textarea id="r-qq" style="min-height:60px"></textarea></label>`}
+  <div id="r-out"></div>
+  <details><summary>関連トラック（「触れた」扱い）</summary><label class="f">追加する<select id="r-rl"><option value="">選ぶ</option>${trackOpts('',false)}</select></label><div class="chips" id="r-rls"></div></details>
+  <div class="acts"><button class="btn pri" data-act="rsave">${lid?'保存する':'記録する'}</button>${lid?'<button class="btn" data-act="rdel">この記録を削除</button>':''}</div>`);
+  if(!lid)$('#r-t').addEventListener('change',fillRec);
+  $('#r-rl').addEventListener('change',e=>{const v=e.target.value;if(v&&!R.rel.includes(v))R.rel.push(v);e.target.value='';drawRel()});
+  fillRec();drawRel();
+}
+function drawRel(){$('#r-rls').innerHTML=R.rel.map(id=>`<button class="chip" data-act="rrel" data-id="${esc(id)}">${esc(tName(id))} ×</button>`).join('')}
+function fillRec(){
+  const id=$('#r-t').value,t=S.tracks[id],l=R.lid?S.logs[R.lid]:null;
+  $('#r-new').hidden=id!=='__new';
+  $('#r-prev').innerHTML=!l&&t&&(t.next||t.question)?`<div class="prev">${t.next?'前回の次の一手：'+esc(t.next):''}${t.next&&t.question?'\n':''}${t.question?'未解決の疑問：'+esc(t.question):''}</div>`:'';
+  if(!l){$('#r-nx').value=t&&t.next||'';$('#r-qq').value=t&&t.question||''}
+  const ms=t?list('mat',m=>m.track===id&&(m.status!=='done'||(l&&l.mat===m.id))).sort((a,b)=>(a.status==='reading'?0:1)-(b.status==='reading'?0:1)):[];
+  const selId=l?l.mat:(ms[0]&&ms[0].status==='reading'?ms[0].id:'');
+  $('#r-matw').innerHTML=ms.length?`<label class="f">取り組んだ本・学習<select id="r-mat"><option value="">なし</option>${ms.map(m=>`<option value="${esc(m.id)}"${m.id===selId?' selected':''}>${esc(m.title)}</option>`).join('')}</select></label>
+    ${l?'':'<label class="f">進捗（例：第3章・p.120）<input type="text" id="r-pg"></label><label class="cb"><input type="checkbox" id="r-fin">この本・学習を終えた</label>'}`:'';
+  const sel=$('#r-mat');if(sel&&!l){const up=()=>{const m=S.mat[sel.value];$('#r-pg').value=m&&m.progress||''};sel.addEventListener('change',up);up()}
+  $('#r-out').innerHTML=t&&t.slot==='output'?`<label class="cb"><input type="checkbox" id="r-cp"${l&&l.complete?' checked':''}>作品が完成した</label><label class="f">作品の題名<input type="text" id="r-ct" value="${esc(l&&l.complete||'')}"></label>${t.tier==='long'&&!l?`<label class="f">段階<input type="text" id="r-sg" value="${esc(t.stage||'')}" placeholder="例：初稿"></label>`:''}`:'';
+}
+function finishMat(mid,date){const m=S.mat[mid];if(!m||m.status==='done')return;let msId=m.msId;
+  if(!msId||!S.ms[msId]){msId=uid('m');put('ms',msId,{track:m.track,text:(m.kind==='本'||m.kind==='論文'?'読了：':'修了：')+m.title,done:date,order:Date.now()})}
+  put('mat',mid,Object.assign({},m,{status:'done',finished:date,msId}))}
+function saveRec(){
+  let id=$('#r-t').value;const date=$('#r-d').value||today(),text=$('#r-memo').value.trim();
+  if(id==='__new'){const nm=$('#r-nn').value.trim();if(!nm){toast('トラックの名前を入れてください');return}id=uid('t');put('tracks',id,{name:nm,cat:$('#r-nc').value,slot:$('#r-ns').value,tier:'wait'})}
+  const cp=$('#r-cp'),ct=$('#r-ct'),complete=cp&&cp.checked?(ct.value.trim()||'無題'):null,old=R.lid?S.logs[R.lid]:null,ms=$('#r-mat'),mid=ms&&ms.value||null;
+  put('logs',R.lid||uid('l'),Object.assign({},old||{},{date,track:id,mat:mid,text,related:R.rel.filter(x=>x!==id),complete,ts:old&&old.ts||Date.now()}));
+  if(!R.lid){
+    const t=S.tracks[id],o={},nx=$('#r-nx').value.trim(),qq=$('#r-qq').value.trim();
+    if(t){if(nx!==(t.next||''))o.next=nx;if(qq!==(t.question||''))o.question=qq;const sg=$('#r-sg');if(sg&&sg.value.trim()!==(t.stage||''))o.stage=sg.value.trim();if(Object.keys(o).length)patch('tracks',id,o)}
+    if(mid){const pg=$('#r-pg').value.trim(),m=S.mat[mid];if(m&&pg!==(m.progress||''))patch('mat',mid,{progress:pg});if($('#r-fin').checked)finishMat(mid,date)}
+  }
+  closeSheet();toast(R.lid?'修正しました':'記録しました');
+}
+function openMat(mid,tid){
+  const m=mid?S.mat[mid]:{track:tid,title:'',kind:'本',status:'reading'};
+  openSheet(`<h2><span>${mid?'本・学習を編集':'本・学習を追加'}</span><button class="ghost" data-act="close">閉じる</button></h2>
+  <label class="f">題名<input type="text" id="b-t" value="${esc(m.title)}" placeholder="例：アリストテレス『政治学』"></label>
+  <div class="grid2"><label class="f">種類<select id="b-k">${KIND.map(k=>`<option${k===m.kind?' selected':''}>${k}</option>`).join('')}</select></label>
+  <label class="f">状態<select id="b-s">${Object.entries(MST).map(([k,l])=>`<option value="${k}"${k===m.status?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label class="f">進捗（例：第3章・p.120）<input type="text" id="b-p" value="${esc(m.progress||'')}"></label>
+  <label class="f">トラック<select id="b-tr">${trackOpts(m.track,false)}</select></label>
+  <div class="acts"><button class="btn pri" data-act="bsave" data-id="${esc(mid||'')}">保存する</button>${mid?`<button class="btn" data-act="bdel" data-id="${esc(mid)}">削除</button>`:''}</div>`);
+}
+function saveMat(mid){
+  const title=$('#b-t').value.trim();if(!title){toast('題名を入れてください');return}
+  const old=mid?S.mat[mid]:{order:Date.now(),started:today()},status=$('#b-s').value,id=mid||uid('b');
+  put('mat',id,Object.assign({},old,{title,kind:$('#b-k').value,status:old.status==='done'?'done':status==='done'?'reading':status,progress:$('#b-p').value.trim(),track:$('#b-tr').value}));
+  if(status==='done'&&old.status!=='done')finishMat(id,today());
+  else if(status!=='done'&&old.status==='done'){patch('mat',id,{status,finished:null});if(old.msId&&S.ms[old.msId])del('ms',old.msId)}
+  closeSheet();toast('保存しました');
+}
+function openEdit(id){
+  const t=id?S.tracks[id]:{name:'',cat:Object.keys(S.cats)[0]||'',slot:'research',tier:'wait'},g=goalsOf(t);
+  openSheet(`<h2><span>${id?'トラックの設定':'トラックを追加'}</span><button class="ghost" data-act="close">閉じる</button></h2>
+  <label class="f">名前<input type="text" id="e-n" value="${esc(t.name)}"></label>
+  <div class="grid2"><label class="f">大分類<select id="e-c">${catOpts(t.cat)}</select></label><label class="f">枠<select id="e-s">${Object.entries(SLOT).map(([k,l])=>`<option value="${k}"${k===t.slot?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label class="f">段階・状態<select id="e-t"></select></label><div id="e-x"></div>
+  <details open><summary>関わる目標</summary>${st().goals.map(x=>`<label class="cb"><input type="checkbox" data-g="${esc(x.id)}"${g.includes(x.id)?' checked':''}>${esc(x.name)}</label>`).join('')}</details>
+  <label class="f">ロードマップの順番（空欄＝なし）<input type="number" id="e-r" inputmode="numeric" min="1" value="${esc(t.road||'')}"></label>
+  <label class="f">次の一手<textarea id="e-nx" style="min-height:60px">${esc(t.next||'')}</textarea></label>
+  <label class="f">未解決の疑問<textarea id="e-q" style="min-height:60px">${esc(t.question||'')}</textarea></label>
+  ${id?`<label class="cb"><input type="checkbox" id="e-a"${t.arch?' checked':''}>保管する（一覧と推薦から外す。記録は残る）</label>
+  <details><summary>別のトラックに統合する</summary><p class="mut">記録・本・達成項目を移し、このトラックを消します。</p><label class="f">統合先<select id="e-mg"><option value="">選ぶ</option>${trackOpts('',false,id)}</select></label><button class="btn" data-act="merge" data-id="${esc(id)}">統合する</button></details>`:''}
+  <div class="acts"><button class="btn pri" data-act="esave" data-id="${esc(id||'')}">保存する</button></div>`);
+  const fillT=()=>{const sl=$('#e-s').value;$('#e-t').innerHTML=Object.entries(DEF[sl]).map(([k,v])=>`<option value="${k}"${k===t.tier&&sl===t.slot?' selected':''}>${v.l}</option>`).join('');fillX()};
+  const fillX=()=>{const sl=$('#e-s').value,tr=$('#e-t').value;let h='';
+    if(sl==='daily')h=`<label class="f">続けて休んだら警告する日数（空欄＝既定${st().dailyAlert[tr]||'—'}日）<input type="number" id="e-al" inputmode="numeric" min="1" value="${esc(t.alert||'')}"></label>
+      <label class="cb"><input type="checkbox" id="e-ce"${t.counter?' checked':''}>数で数える達成（例：暗唱100首）</label><label class="f">目標の数<input type="number" id="e-co" inputmode="numeric" min="1" value="${esc(t.counter?t.counter.of:100)}"></label>`;
+    if(sl!=='daily'&&tr!=='wait'&&tr!=='regular')h=`<label class="f">触れる間隔の目安（日・空欄＝既定${(DEF[sl][tr]||{}).iv||7}日）<input type="number" id="e-iv" inputmode="numeric" min="1" value="${esc(t.iv||'')}"></label>`;
+    if(sl==='output'&&tr==='regular'){const p=t.pace||{n:1,per:'month'};h=`<div class="grid2"><label class="f">ペース（本・句）<input type="number" id="e-pn" inputmode="numeric" min="1" value="${esc(p.n)}"></label><label class="f">期間<select id="e-pp">${Object.entries(PER).map(([k,l])=>`<option value="${k}"${k===p.per?' selected':''}>${l}</option>`).join('')}</select></label></div>`}
+    if(sl==='output'&&tr==='long')h+=`<label class="f">段階<input type="text" id="e-sg" value="${esc(t.stage||'')}" placeholder="例：構想、初稿、推敲"></label>`;
+    $('#e-x').innerHTML=h};
+  $('#e-s').addEventListener('change',fillT);$('#e-t').addEventListener('change',fillX);fillT();
+}
+const num=sel=>{const e=$(sel);if(!e||e.value==='')return null;const n=Number(e.value);return isFinite(n)?n:null};
+function saveEdit(id){
+  const nm=$('#e-n').value.trim();if(!nm){toast('名前を入れてください');return}
+  const old=id?S.tracks[id]:{},t=Object.assign({},old,{name:nm,cat:$('#e-c').value,slot:$('#e-s').value,tier:$('#e-t').value,road:num('#e-r'),next:$('#e-nx').value.trim(),question:$('#e-q').value.trim()});
+  ['alert','iv','stage','pace'].forEach(k=>delete t[k]);
+  if(t.slot==='daily'){t.alert=num('#e-al');if($('#e-ce').checked)t.counter={n:old.counter?old.counter.n:0,of:num('#e-co')||100};else delete t.counter}
+  if($('#e-iv'))t.iv=num('#e-iv');if($('#e-pn'))t.pace={n:num('#e-pn')||1,per:$('#e-pp').value};if($('#e-sg'))t.stage=$('#e-sg').value.trim();
+  const gs=$$('#panel [data-g]').filter(x=>x.checked).map(x=>x.dataset.g),cg=(S.cats[t.cat]&&S.cats[t.cat].goals)||[];
+  if(gs.slice().sort().join()===cg.slice().sort().join())delete t.goals;else t.goals=gs;
+  if($('#e-a'))t.arch=$('#e-a').checked;
+  Object.keys(t).forEach(k=>{if(t[k]===null||t[k]===undefined)delete t[k]});
+  put('tracks',id||uid('t'),t);closeSheet();toast('保存しました');
+}
+let mergeArm='';
+function merge(id){
+  const to=$('#e-mg').value;if(!to){toast('統合先を選んでください');return}
+  if(mergeArm!==id+to){mergeArm=id+to;toast('もう一度押すと統合します');return}
+  mergeArm='';
+  Object.entries(S.logs).forEach(([k,l])=>{if(l.track===id)S.logs[k]=Object.assign({},l,{track:to});else if((l.related||[]).includes(id))S.logs[k]=Object.assign({},l,{related:l.related.map(r=>r===id?to:r).filter((r,i,a)=>r!==l.track&&a.indexOf(r)===i)})});
+  ['ms','mat'].forEach(k=>Object.entries(S[k]).forEach(([x,v])=>{if(v.track===id)S[k][x]=Object.assign({},v,{track:to})}));
+  delete S.tracks[id];save();closeSheet();UI.view='track';UI.tid=to;schedule();toast('統合しました');
+}
+function openCat(id){
+  const c=id?S.cats[id]:{name:'',weight:3,goals:[]};
+  openSheet(`<h2><span>${id?'大分類を編集':'大分類を追加'}</span><button class="ghost" data-act="close">閉じる</button></h2>
+  <label class="f">名前<input type="text" id="c-n" value="${esc(c.name)}"></label>
+  <label class="f">バランスの重み（0＝対象外）<select id="c-w">${[0,1,2,3,4,5].map(n=>`<option${n==(c.weight!=null?c.weight:3)?' selected':''}>${n}</option>`).join('')}</select></label>
+  <p class="mut">関わる目標（この大分類のトラックの既定値）</p>
+  ${st().goals.map(x=>`<label class="cb"><input type="checkbox" data-cg="${esc(x.id)}"${(c.goals||[]).includes(x.id)?' checked':''}>${esc(x.name)}</label>`).join('')}
+  <div class="acts"><button class="btn pri" data-act="csave" data-id="${esc(id||'')}">保存する</button></div>`);
+}
+function saveCat(id){
+  const nm=$('#c-n').value.trim();if(!nm){toast('名前を入れてください');return}
+  const old=id?S.cats[id]:{order:Object.keys(S.cats).length+1};
+  put('cats',id||uid('c'),Object.assign({},old,{name:nm,weight:Number($('#c-w').value),goals:$$('#panel [data-cg]').filter(x=>x.checked).map(x=>x.dataset.cg)}));
+  closeSheet();toast('保存しました');
+}
+let MS=null;
+function openMs(k,id){MS={k,id};drawMs()}
+function drawMs(){
+  const {k,id}=MS,t=k==='track'?S.tracks[id]:null,name=k==='track'?tName(id):(st().goals.find(g=>g.id===id)||{}).name;
+  const ms=list('ms',m=>m[k]===id).sort((a,b)=>(a.order||0)-(b.order||0)),d=ms.filter(m=>m.done).length;
+  const html=`<h2><span>${esc(name)}</span><button class="ghost" data-act="close">閉じる</button></h2>
+  ${t&&t.counter?`<div class="card"><div class="t">${t.counter.n||0} / ${t.counter.of}</div><div class="bar"><i style="width:${Math.min(100,Math.round((t.counter.n||0)/t.counter.of*100))}%"></i></div><div class="acts"><button class="btn" data-act="cnt" data-v="-1" aria-label="1つ減らす">−1</button><button class="btn pri" data-act="cnt" data-v="1">＋1 達成</button></div></div>`:''}
+  ${ms.length?`<p class="mut">達成 ${d}/${ms.length}（${Math.round(d/ms.length*100)}%）</p>`:''}
+  ${ms.map(m=>`<div class="row"><button class="chk${m.done?' on':''}" data-act="mtog" data-id="${esc(m.id)}" aria-label="達成を切り替える">${m.done?'✓':''}</button><div class="main"><div class="t">${esc(m.text)}</div>${m.done?`<div class="s">${esc(m.done)} 達成</div>`:''}</div><button class="ghost" data-act="mdel" data-id="${esc(m.id)}">削除</button></div>`).join('')}
+  <label class="f" style="margin-top:14px">達成項目を追加（確かめられる形で）<input type="text" id="m-new" placeholder="例：WSJの記事を辞書なしで読み通せる"></label>
+  <button class="btn" data-act="madd">追加する</button>`;
+  if($('#sheet').hidden)openSheet(html);else $('#panel').innerHTML=html;
+}
+
+/* ---------- toast / files ---------- */
+let tT=0,undoFn=null;
+function toast(m,undo){$('#toast-m').textContent=m;undoFn=undo||null;$('#toast-u').hidden=!undo;$('#toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},undo?6000:2600)}
+$('#toast-u').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null}$('#toast').hidden=true});
+async function saveFile(name,text,type){
+  const blob=new Blob([text],{type});
+  try{const f=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return true;
+}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast('コピーしました')}catch(e){const m=$('#md');if(m){m.focus();m.select()}toast('選択した文章を手動でコピーしてください')}}
+function backupJSON(){const o={app:'learning-portfolio',v:3,at:today()};KEYS.forEach(k=>o[k]=S[k]);o.set=S.set;return JSON.stringify(o)}
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let o;try{o=JSON.parse(await f.text())}catch(x){toast('JSONとして読めません');return}
+  if(!o||typeof o!=='object'||!o.tracks){toast('このアプリのバックアップではないようです');return}
+  if(started){const cur={set:S.set};KEYS.forEach(k=>cur[k]=Object.assign({},S[k],o[k]||{}));cur.sess=o.sess;cur.notes=o.notes;if(o.set)cur.set=Object.assign({},S.set||{},o.set);loadFrom(cur)}else loadFrom(o);
+  started=true;save();schedule();toast('読み込みました');
+});
+
+/* ---------- events ---------- */
+let backTo='tracks';
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='nav'){UI.view=b.dataset.v;render();window.scrollTo(0,0)}
+  else if(a==='open'){backTo=UI.view==='track'?backTo:UI.view;UI.view='track';UI.tid=id;render();window.scrollTo(0,0)}
+  else if(a==='back'){UI.view=backTo||'tracks';render();window.scrollTo(0,0)}
+  else if(a==='goal'){UI.view='goal';UI.gid=id;render();window.scrollTo(0,0)}
+  else if(a==='outscope'){UI.scope=b.dataset.v;UI.view='out';render();window.scrollTo(0,0)}
+  else if(a==='blank'){loadFrom({set:{start:today()}});started=true;save();render();toast('空の状態で始めました')}
+  else if(a==='pickfile')$('#file').click();
+  else if(a==='bper'){UI.bper=Number(b.dataset.v);render()}
+  else if(a==='oper'){UI.per=b.dataset.v;render()}
+  else if(a==='oinc'){UI.inc[b.dataset.v]=UI.inc[b.dataset.v]?0:1;render()}
+  else if(a==='mdcopy')copyText($('#md').value);
+  else if(a==='mdsave'){saveFile('学習のまとめ_'+scopeName().replace(/[^\p{L}\p{N} _-]/gu,'')+'_'+today()+'.md',$('#md').value,'text/markdown')}
+  else if(a==='cw'){const c=S.cats[id];put('cats',id,Object.assign({},c,{weight:Math.max(0,Math.min(5,(c.weight!=null?c.weight:3)+Number(b.dataset.v)))}))}
+  else if(a==='quick'){const t=S.tracks[id];if(!t)return;const lid=uid('l');put('logs',lid,{date:today(),track:id,text:'',related:[],ts:Date.now()});toast(t.name+'を記録しました',()=>del('logs',lid))}
+  else if(a==='rec')openRec(id,b.dataset.lid);
+  else if(a==='skip'){const T=today(),k=st().skip,ids=k&&k.date===T?(k.ids||[]).slice():[];ids.push(id);patchSet({skip:{date:T,ids}});toast('今日は外しました',()=>patchSet({skip:{date:T,ids:ids.filter(x=>x!==id)}}))}
+  else if(a==='close')closeSheet();
+  else if(a==='rrel'){R.rel=R.rel.filter(x=>x!==id);drawRel()}
+  else if(a==='rsave')saveRec();
+  else if(a==='rdel'){if(b.dataset.arm){const lid=R.lid,old=S.logs[lid];del('logs',lid);closeSheet();toast('削除しました',()=>put('logs',lid,old))}else{b.dataset.arm=1;b.textContent='もう一度押すと削除'}}
+  else if(a==='mat')openMat(id,b.dataset.tid);
+  else if(a==='bsave')saveMat(id);
+  else if(a==='bdel'){if(b.dataset.arm){const old=S.mat[id];del('mat',id);closeSheet();toast('削除しました',()=>put('mat',id,old))}else{b.dataset.arm=1;b.textContent='もう一度押すと削除'}}
+  else if(a==='nadd'){const v=$('#n-new').value.trim();if(!v){toast('メモを書いてください');return}const sel=$('#n-mat');put('logs',uid('l'),{track:id,mat:sel&&sel.value||null,date:today(),text:v,related:[],ts:Date.now()});toast('メモを残しました')}
+  else if(a==='edit')openEdit(id);
+  else if(a==='esave')saveEdit(id);
+  else if(a==='merge')merge(id);
+  else if(a==='cat')openCat(id);
+  else if(a==='csave')saveCat(id);
+  else if(a==='slotf'){UI.slotF=b.dataset.v;render()}
+  else if(a==='arch'){UI.showArch=!UI.showArch;render()}
+  else if(a==='ms')openMs(b.dataset.k,id);
+  else if(a==='mtog'){const m=S.ms[id];put('ms',id,Object.assign({},m,{done:m.done?null:today()}));drawMs()}
+  else if(a==='mdel'){const m=S.ms[id];del('ms',id);drawMs();toast('削除しました',()=>{put('ms',id,m);if(!$('#sheet').hidden)drawMs()})}
+  else if(a==='madd'){const v=$('#m-new').value.trim();if(!v)return;const o={text:v,order:Date.now()};o[MS.k]=MS.id;put('ms',uid('m'),o);drawMs()}
+  else if(a==='cnt'){const t=S.tracks[MS.id],c=Object.assign({},t.counter);c.n=Math.max(0,Math.min(c.of,(c.n||0)+Number(b.dataset.v)));patch('tracks',MS.id,{counter:c});drawMs()}
+  else if(a==='saveset'){const goals=st().goals.map(g=>({id:g.id,name:($(`[data-goal="${g.id}"]`).value.trim()||g.name),alert:Math.max(1,Number($(`[data-galert="${g.id}"]`).value)||14)}));
+    const da={};['learn','keep','routine'].forEach(k=>da[k]=Math.max(1,Number($('#da-'+k).value)||7));patchSet({goals,dailyAlert:da});toast('保存しました')}
+  else if(a==='export'){if(await saveFile('学習ポートフォリオ_'+today()+'.json',backupJSON(),'application/json')){patchSet({lastBackup:today()});toast('書き出しました')}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){UI.q=e.target.value;schedule()}});
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='o-sc'){UI.scope=e.target.value;schedule()}else if(id==='o-f'){UI.from=e.target.value;schedule()}else if(id==='o-t'){UI.to=e.target.value;schedule()}});
+
+init();
+}
+</script>
+</body>
+</html>
