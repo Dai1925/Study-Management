@@ -260,15 +260,15 @@ function alerts(C){
   if(dl.length)out.push(`<div class="alert"><div class="t">日課が止まっています</div><div class="mut">${dl.map(r=>`${esc(r.t.name)}：${r.since!=null?r.since+'日していません':'まだ記録なし'}`).join('<br>')}</div></div>`);
   return out.join('');
 }
-function goalRows(C){return C.goals.map(x=>{const d=x.c30-x.cp;return `<button class="goal" data-act="goal" data-id="${esc(x.g.id)}"><span class="t">${esc(x.g.name)}</span><span class="p">${Math.round(x.p*100)}%</span>
-  <span class="s"><span class="${x.over?'w':''}">最終 ${esc(ago(x.since))}</span>・30日 ${x.c30}回 <span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'}${Math.abs(d)}</span>・メモ ${x.memos}・読了 ${x.reads}・完成 ${x.works}・達成 ${Math.round(x.done*10)/10}/${x.total}</span>
-  <span class="bar" style="grid-column:1/-1"><i style="width:${Math.round(x.p*100)}%"></i></span></button>`}).join('')}
+function goalRows(C){return C.goals.map(x=>`<button class="goal" data-act="goal" data-id="${esc(x.g.id)}"><span class="t">${esc(x.g.name)}</span><span class="p">${Math.round(x.p*100)}%</span>
+  <span class="s"><span class="${x.over?'w':''}">最終 ${esc(ago(x.since))}</span>・達成 ${Math.round(x.done)}/${x.total}・30日 ${x.c30}回</span>
+  <span class="bar" style="grid-column:1/-1"><i style="width:${Math.round(x.p*100)}%"></i></span></button>`).join('')}
 
 function home(C){
-  const dl=dailyInfo(C),nu=nextUp(C).slice(0,3),recent=C.logs.filter(l=>l.text).slice(0,5);
+  const dl=dailyInfo(C),nu=nextUp(C).slice(0,3);
   const lb=st().lastBackup,needB=C.logs.length>0&&(!lb||diff(lb,C.T)>14);
   return `${alerts(C)}
-  <section class="sec"><h2>5つの目標</h2><p class="mut">押すと、その目標に関わる学習事項の一覧を開きます。％は達成項目の達成率です。</p>${goalRows(C)}</section>
+  <section class="sec"><h2>5つの目標</h2><p class="mut">押すと、その目標に関連する学習分野の一覧を開きます。</p>${goalRows(C)}</section>
   ${needB?`<section class="sec"><div class="card"><div class="t">バックアップ</div><div class="mut">${lb?'最後のバックアップから'+diff(lb,C.T)+'日経っています。':'まだバックアップしていません。'}</div><div class="acts"><button class="btn" data-act="export">今すぐ書き出す</button></div></div></section>`:''}
   <section class="sec"><h2>今日の日課</h2><p class="mut">丸を押すと実施を記録します。学んだことを書くときは「メモ」から。</p>
   ${dl.length?dl.map(r=>`<div class="row"><button class="chk${r.doneToday?' on':''}" data-act="quick" data-id="${esc(r.t.id)}" aria-label="${esc(r.t.name)}を実施"${r.doneToday?' disabled':''}>${r.doneToday?'✓':''}</button>
@@ -277,8 +277,7 @@ function home(C){
   <section class="sec"><h2>次に触れたいもの</h2>
   ${nu.length?nu.map(r=>`<div class="card"><div class="t">${esc(r.t.name)}</div><div class="mut">${esc(r.why)}</div>${curMat(r.t.id)}${r.t.next?`<div class="n">次の一手：${esc(r.t.next)}</div>`:''}
     <div class="acts"><button class="btn pri" data-act="rec" data-id="${esc(r.t.id)}">記録する</button><button class="btn" data-act="open" data-id="${esc(r.t.id)}">ノート</button><button class="btn" data-act="skip" data-id="${esc(r.t.id)}">今日は外す</button></div></div>`).join(''):'<p class="empty">急いで触れるべきものはありません。</p>'}</section>
-  <section class="sec"><h2>最近のメモ</h2>${recent.length?recent.map(logHtml).join(''):'<p class="empty">まだメモはありません。</p>'}
-  <button class="btn" data-act="nav" data-v="out">まとめて出力する</button></section>`;
+`;
 }
 function logHtml(l,showT=true){return `<div class="log${l.text?'':' c'}"><div class="d">${esc(l.date)}${showT?'・'+esc(tName(l.track)):''}${l.mat&&S.mat[l.mat]?'・'+esc(S.mat[l.mat].title):''}${l.complete?'・<span class="tag g">完成：'+esc(l.complete)+'</span>':''}<button class="ghost" style="min-height:32px;padding:0 6px" data-act="rec" data-lid="${esc(l.id)}">修正</button></div><div class="n">${l.text?esc(l.text):'（実施のみ）'}</div></div>`}
 
@@ -297,19 +296,17 @@ function trackRow(C,t){const x=C.stats[t.id],sl=x.last?diff(x.last,C.T):null;
   <div class="s"><span class="tag">${SLOT[t.slot]||''}・${esc(tierL(t))}</span>${t.road?`<span class="tag">順番${esc(t.road)}</span>`:''}最終 ${esc(ago(sl))}・メモ ${x.memos}</div>${curMat(t.id)}</div><span class="mut">›</span></button>`}
 function vGoal(C){
   const x=C.goals.find(y=>y.g.id===UI.gid);if(!x){UI.view='goals';return vGoals(C)}
-  const active=t=>!['wait','rest'].includes(t.tier);
-  const sec=(arr)=>catsSorted().map(([cid,c])=>{const ts=arr.filter(t=>t.cat===cid).sort((a,b)=>(C.stats[b.id].last||'').localeCompare(C.stats[a.id].last||'')||a.name.localeCompare(b.name,'ja'));return ts.length?`<div class="cath"><h3>${esc(c.name)}</h3></div>${ts.map(t=>trackRow(C,t)).join('')}`:''}).join('');
-  const act=x.ts.filter(active),idle=x.ts.filter(t=>!active(t));
-  const gm=x.ms.filter(m=>m.goal===x.g.id),gd=gm.filter(m=>m.done).length;
+  const rows=catsSorted().map(([cid,c])=>{const ts=x.ts.filter(t=>t.cat===cid).sort((a,b)=>a.name.localeCompare(b.name,'ja'));if(!ts.length)return '';
+    return `<div class="cath"><h3>${esc(c.name)}</h3></div>`+ts.map(t=>{const s=C.stats[t.id],sl=s.last?diff(s.last,C.T):null,ms=list('ms',m=>m.track===t.id),d=ms.filter(m=>m.done).length;
+      const prog=t.counter?`${t.counter.n||0}/${t.counter.of}`:ms.length?`${d}/${ms.length}`:'—';
+      return `<button class="row" data-act="open" data-id="${esc(t.id)}"><div class="main"><div class="t">${esc(t.name)}</div><div class="s">達成 ${prog}・最終 ${esc(ago(sl))}</div></div><span class="mut">›</span></button>`}).join('')}).join('');
   return `<button class="back" data-act="nav" data-v="goals">‹ 目標</button>
   <section class="sec"><h2 style="font-size:26px;margin:6px 0 4px">${esc(x.g.name)}</h2>
-  <p class="mut"><span class="${x.over?'w':''}">最終学習 ${esc(ago(x.since))}（${x.alert}日で警告）</span>・メモ ${x.memos}・読了 ${x.reads}・完成 ${x.works}・達成 ${Math.round(x.p*100)}%</p>
+  <p class="mut"><span class="${x.over?'w':''}">最終学習 ${esc(ago(x.since))}</span>・達成 ${Math.round(x.done)}/${x.total}（${Math.round(x.p*100)}%）</p>
   <div class="bar"><i style="width:${Math.round(x.p*100)}%"></i></div>
-  <div class="acts"><button class="btn pri" data-act="outscope" data-v="g:${esc(x.g.id)}">この目標のまとめを出力</button><button class="btn" data-act="ms" data-k="goal" data-id="${esc(x.g.id)}">目標の達成項目（${gd}/${gm.length}）</button></div></section>
-  <section class="sec"><h2>取り組んでいる学習事項</h2><p class="mut">重点・継続・長期・日課などの段階にあるトラックです。押すとノートを開きます。</p>${act.length?sec(act):'<p class="empty">ありません。「分野」で段階を上げてください。</p>'}</section>
-  ${idle.length?`<details><summary>待機中・休止中の学習事項（${idle.length}）</summary>${sec(idle)}</details>`:''}`;
+  <div class="acts"><button class="btn" data-act="outscope" data-v="g:${esc(x.g.id)}">この目標のまとめを出力</button></div></section>
+  <section class="sec"><h2>関連する学習分野（${x.ts.length}）</h2><p class="mut">この目標に関連する分野をすべて、大分類ごとに並べています。押すと、その分野の達成項目とノートを開きます。</p>${rows||'<p class="empty">関連する分野はありません。</p>'}</section>`;
 }
-
 function trackList(C){
   const q=UI.q.trim().toLowerCase(),cats=catsSorted();C.tracks.forEach(t=>{if(!cats.find(c=>c[0]===t.cat))cats.push([t.cat,{name:'未分類'}])});
   let out='';
@@ -338,6 +335,10 @@ function vTrack(C){
   <p class="mut">${esc(catName(t.cat))}・${SLOT[t.slot]}・${esc(tierL(t))}・最終 ${esc(ago(sl))}・メモ ${x.memos}${gn.length?'・目標：'+esc(gn.join('、')):''}</p>
   <div class="acts"><button class="btn pri" data-act="rec" data-id="${esc(id)}">記録する</button><button class="btn" data-act="outscope" data-v="t:${esc(id)}">まとめを出力</button><button class="btn" data-act="edit" data-id="${esc(id)}">設定</button></div>
   ${t.next||t.question?`<div class="card" style="margin-top:12px">${t.next?`<div class="n"><b>次の一手</b>　${esc(t.next)}</div>`:''}${t.question?`<div class="n"><b>未解決の疑問</b>　${esc(t.question)}</div>`:''}</div>`:''}</section>
+  <section class="sec"><h2>達成項目</h2><p class="mut">${t.counter?`${t.counter.n||0}/${t.counter.of}`:ms.length?`達成 ${d}/${ms.length}（${Math.round(d/ms.length*100)}%）。できたら丸を押してください。`:'まだありません。'}</p>
+  ${t.counter?`<div class="acts"><button class="btn" data-act="cntp" data-id="${esc(id)}" data-v="-1" aria-label="1つ減らす">−1</button><button class="btn pri" data-act="cntp" data-id="${esc(id)}" data-v="1">＋1 達成</button></div>`:''}
+  ${ms.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>`<div class="row"><button class="chk${m.done?' on':''}" data-act="mtogp" data-id="${esc(m.id)}" aria-label="達成を切り替える">${m.done?'✓':''}</button><div class="main"><div class="t">${esc(m.text)}</div>${m.done?`<div class="s">${esc(m.done)} 達成</div>`:''}</div></div>`).join('')}
+  <details><summary>項目を追加・削除する</summary><button class="btn" data-act="ms" data-k="track" data-id="${esc(id)}">達成項目を編集</button></details></section>
   <section class="sec"><h2>本・学習</h2><p class="mut">完了にすると達成項目に入ります。</p>
   ${mats.length?mats.map(m=>`<button class="row" data-act="mat" data-id="${esc(m.id)}"><div class="main"><div class="t">${esc(m.title)}</div><div class="s"><span class="tag${m.status==='reading'?' g':''}">${MST[m.status]||''}</span>${esc(m.kind||'')}${m.progress?'・'+esc(m.progress):''}${m.finished?'・'+esc(m.finished)+' 完了':''}・メモ ${logs.filter(l=>l.mat===m.id&&l.text).length}</div></div><span class="mut">›</span></button>`).join(''):'<p class="empty">まだありません。</p>'}
   <div class="acts"><button class="btn" data-act="mat" data-tid="${esc(id)}">本・学習を追加</button></div></section>
@@ -346,8 +347,7 @@ function vTrack(C){
   ${mats.some(m=>m.status!=='done')?`<label class="f">関連する本・学習<select id="n-mat"><option value="">なし</option>${mats.filter(m=>m.status!=='done').map((m,i)=>`<option value="${esc(m.id)}"${i===0&&m.status==='reading'?' selected':''}>${esc(m.title)}</option>`).join('')}</select></label>`:''}
   <button class="btn pri" data-act="nadd" data-id="${esc(id)}">メモを残す（今日の記録）</button>
   <div style="margin-top:16px">${logs.length?logs.map(l=>logHtml(l,false)).join(''):'<p class="empty">まだ記録はありません。</p>'}</div></section>
-  <section class="sec"><h2>達成項目</h2><p class="mut">${t.counter?`${t.counter.n||0}/${t.counter.of}`:ms.length?`達成 ${d}/${ms.length}（${Math.round(d/ms.length*100)}%）`:'まだありません。'}</p>
-  <button class="btn" data-act="ms" data-k="track" data-id="${esc(id)}">達成項目を開く</button></section>`;
+`;
 }
 
 /* ---------- まとめ（出力） ---------- */
@@ -585,6 +585,7 @@ $('#file').addEventListener('change',async e=>{
   let o;try{o=JSON.parse(await f.text())}catch(x){toast('JSONとして読めません');return}
   if(!o||typeof o!=='object'||!o.tracks){toast('このアプリのバックアップではないようです');return}
   if(started){const cur={set:S.set};KEYS.forEach(k=>cur[k]=Object.assign({},S[k],o[k]||{}));cur.sess=o.sess;cur.notes=o.notes;if(o.set)cur.set=Object.assign({},S.set||{},o.set);loadFrom(cur)}else loadFrom(o);
+  if(o.drop&&Array.isArray(o.drop.ms))o.drop.ms.forEach(id=>{delete S.ms[id]});
   started=true;save();schedule();toast('読み込みました');
 });
 
@@ -624,6 +625,8 @@ document.addEventListener('click',async e=>{
   else if(a==='slotf'){UI.slotF=b.dataset.v;render()}
   else if(a==='arch'){UI.showArch=!UI.showArch;render()}
   else if(a==='ms')openMs(b.dataset.k,id);
+  else if(a==='mtogp'){const m=S.ms[id];put('ms',id,Object.assign({},m,{done:m.done?null:today()}))}
+  else if(a==='cntp'){const t=S.tracks[id],c=Object.assign({},t.counter);c.n=Math.max(0,Math.min(c.of,(c.n||0)+Number(b.dataset.v)));patch('tracks',id,{counter:c})}
   else if(a==='mtog'){const m=S.ms[id];put('ms',id,Object.assign({},m,{done:m.done?null:today()}));drawMs()}
   else if(a==='mdel'){const m=S.ms[id];del('ms',id);drawMs();toast('削除しました',()=>{put('ms',id,m);if(!$('#sheet').hidden)drawMs()})}
   else if(a==='madd'){const v=$('#m-new').value.trim();if(!v)return;const o={text:v,order:Date.now()};o[MS.k]=MS.id;put('ms',uid('m'),o);drawMs()}
